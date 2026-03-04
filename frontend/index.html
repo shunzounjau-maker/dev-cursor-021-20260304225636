@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>校园管理系统</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">校园管理系统</div>
+        <div class="user-info" id="user-info"></div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <h3>导航</h3>
+          <nav>
+            <button data-view="login" class="nav-btn active">登录</button>
+            <button data-view="admin" class="nav-btn">管理员面板</button>
+            <button data-view="student" class="nav-btn">学生功能</button>
+            <button data-view="teacher" class="nav-btn">教师功能</button>
+          </nav>
+        </aside>
+
+        <section class="content">
+          <section id="view-login" class="view active">
+            <h2>登录</h2>
+            <form id="login-form" class="card">
+              <label>
+                用户名
+                <input name="username" value="admin" />
+              </label>
+              <label>
+                密码
+                <input name="password" type="password" value="admin123" />
+              </label>
+              <button type="submit">登录</button>
+              <div id="login-message" class="message"></div>
+            </form>
+          </section>
+
+          <section id="view-admin" class="view">
+            <h2>管理员面板</h2>
+            <div class="grid">
+              <div class="card">
+                <h3>创建教师</h3>
+                <form id="form-create-teacher">
+                  <label>用户名 <input name="username" value="teacher_zhao" /></label>
+                  <label>密码 <input name="password" type="password" value="teacher123" /></label>
+                  <label>姓名 <input name="name" value="赵老师" /></label>
+                  <label>工号 <input name="staff_no" value="T2001" /></label>
+                  <label>院系 <input name="department" value="物理学院" /></label>
+                  <label>邮箱 <input name="email" value="zhao@campus.edu" /></label>
+                  <button type="submit">创建教师</button>
+                  <div class="message" data-msg="create-teacher"></div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>创建学生</h3>
+                <form id="form-create-student">
+                  <label>用户名 <input name="username" value="student_sun" /></label>
+                  <label>密码 <input name="password" type="password" value="student123" /></label>
+                  <label>姓名 <input name="name" value="孙六" /></label>
+                  <label>学号 <input name="student_no" value="2024010" /></label>
+                  <label>年级 <input name="grade" value="2024" /></label>
+                  <label>班级 <input name="class_name" value="物理学1班" /></label>
+                  <label>邮箱 <input name="email" value="sun@campus.edu" /></label>
+                  <button type="submit">创建学生</button>
+                  <div class="message" data-msg="create-student"></div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>创建课程</h3>
+                <form id="form-create-course">
+                  <label>课程代码 <input name="code" value="PHY101" /></label>
+                  <label>课程名称 <input name="name" value="大学物理" /></label>
+                  <label>学分 <input name="credits" type="number" value="4" /></label>
+                  <label>描述 <input name="description" value="力学、热学、电磁学基础。" /></label>
+                  <button type="submit">创建课程</button>
+                  <div class="message" data-msg="create-course"></div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>创建开课记录</h3>
+                <form id="form-create-class">
+                  <label>课程 ID <input name="course_id" placeholder="自动查找 PHY101" /></label>
+                  <label>教师 ID <input name="teacher_id" placeholder="自动查找 T2001" /></label>
+                  <label>学期 <input name="semester" value="2024-2025-2" /></label>
+                  <label>上课时间 <input name="schedule" value="周三 5-6节" /></label>
+                  <label>容量 <input name="capacity" type="number" value="30" /></label>
+                  <button type="submit">创建开课</button>
+                  <div class="message" data-msg="create-class"></div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-student" class="view">
+            <h2>学生功能</h2>
+            <div class="grid">
+              <div class="card">
+                <h3>选课</h3>
+                <form id="form-enroll">
+                  <label>开课 ID <input name="class_id" /></label>
+                  <button type="submit">选课</button>
+                  <div class="message" data-msg="enroll"></div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3>课表</h3>
+                <button id="btn-load-timetable">加载课表</button>
+                <pre id="timetable-output" class="scroll-box"></pre>
+              </div>
+
+              <div class="card">
+                <h3>成绩</h3>
+                <button id="btn-load-grades">加载成绩</button>
+                <pre id="grades-output" class="scroll-box"></pre>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-teacher" class="view">
+            <h2>教师功能</h2>
+            <div class="grid">
+              <div class="card">
+                <h3>录入成绩</h3>
+                <form id="form-record-grade">
+                  <label>选课记录 ID <input name="enrollment_id" /></label>
+                  <label>分数 <input name="score" type="number" value="92" /></label>
+                  <button type="submit">保存成绩</button>
+                  <div class="message" data-msg="record-grade"></div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

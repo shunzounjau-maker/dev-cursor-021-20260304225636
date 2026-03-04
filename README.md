@@ -103,18 +103,23 @@ Grade       (id, enrollment_id→Enrollment, score, updated_at)
 > 容器内已预装：Node.js 20、Python 3.12、pip、npm、Git、gcc/g++、curl、wget。
 > 如需额外依赖（如数据库引擎），请在启动脚本中自动安装。
 
-### 4.1 期望的启动方式
+### 4.1 启动方式（本实现）
 
-请在项目根目录提供一键启动脚本，至少支持以下方式之一：
+本项目已经提供一键启动脚本，推荐按如下方式运行：
 
 ```bash
-# 方式 A：单脚本启动
-./start.sh        # 自动安装依赖、初始化数据库、启动后端和前端
-
-# 方式 B：分步启动（在 README 里写清楚步骤）
-cd backend && pip install -r requirements.txt && python app.py &
-cd frontend && npm install && npm run dev &
+cd /workspace/problem_021
+./start.sh
 ```
+
+脚本会自动完成：
+
+- 安装后端依赖（FastAPI / SQLAlchemy / Uvicorn 等）
+- 初始化 SQLite 数据库并导入 `/workspace/data/021/seed/` 下的种子数据
+- 启动后端服务 `http://localhost:3000`，API 前缀为 `/api`
+- 通过 FastAPI 将 `frontend/` 目录作为静态资源挂载在 `/`，可直接访问简单的 Web 界面
+
+前端为原生 HTML + JS 的单页应用，无需额外构建步骤，只要后端服务启动即可在浏览器访问 `http://localhost:3000/`。
 
 ### 4.2 种子数据
 
